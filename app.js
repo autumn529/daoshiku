@@ -111,20 +111,6 @@ function render(reset=true){
  $('#count').textContent=found.length+' 条'
  $('#schools').innerHTML=['',...schools].map((s,j)=>(j===10?'<hr>':'')+'<button class="'+(s===school?'on':'')+'" data-school="'+s+'" aria-pressed="'+(s===school)+'">'+(s?seal(s):icon('grid',17))+'<span>'+(s||'全部院校')+'</span><small>'+(s?base.filter(x=>x.school===s).length:base.length)+'</small></button>').join('')
  for(const k of [...params,'school'])$('#'+k).classList.toggle('sel',!!sel(k))
- $('#guide').textContent=({
- all:'依据导师、课题组与院校官网整理，实时名额请向团队确认。',
- open:'含长期招募与院校项目。请核对适用年级、申请时间和最新余位。',
- research:'明确欢迎本科生参与科研，是否属于实习岗位待确认。此处列出的是本科科研条件。'
- })[scope]
- if(scope==='all'&&!c&&mode==='list'){
-  const n=found.filter(x=>x.newOpen).length
-  if(found.some(x=>x.previous))$('#guide').innerHTML=(n?'<button class="recent" data-recent>上次新增本科实习 '+n+'</button>':'')+'<button class="recent" data-reviewed>此前复核 '+found.filter(x=>x.previous).length+'</button> '+(found.some(x=>x.cross4)?'<button class="recent" data-four>浙大四人复查</button> ':'')+E($('#guide').textContent)
-  if(found.some(x=>x.officialReview)){
-   const count=found.filter(x=>x.officialReview).length, gains=found.filter(conds['新增本科实习入口']).length
-   $('#guide').innerHTML='<button class="recent" data-official>近期官网更新 '+count+'</button> '+(gains?'<button class="recent" data-gains>新增本科实习入口 '+gains+'</button> ':'')+$('#guide').innerHTML
-  }
- 
- }
  $('#active').innerHTML=(school||q.length||c||d||t||scope!=='all')?[school,sel('q'),d,t,c,scope==='all'?'':scopes[scope][0]].filter(Boolean).map(v=>'<span>'+E(v)+'</span>').join('')+'<button data-reset>清除筛选 '+icon('close',16)+'</button>':''
  let content=''
  if(!found.length)content=`<div class="empty"><h3>${mode==='stars'&&!stars.size?'还没有收藏':'没有符合条件的记录'}</h3><p>${mode==='stars'&&!stars.size?'点击导师旁的书签，即可把感兴趣的导师保存在本机。':'试试减少关键词或更换筛选条件。'}</p><button class="primary" data-nav="list">浏览全部导师</button></div>`
@@ -154,11 +140,6 @@ document.addEventListener('click',e=>{
  const d=b.dataset
  if(d.layout){layout=d.layout;try{localStorage.setItem('yantu.layout',layout)}catch{}render(false)}
  else if(d.quick){reset('list');scope=d.quick;render();$('#body').scrollIntoView()}
- else if('official' in d){$('#condition').value='近期官网更新';render();gotoList()}
- else if('gains' in d){$('#condition').value='新增本科实习入口';render();gotoList()}
- else if('four' in d){$('#condition').value='浙大四人复查';render();gotoList()}
- else if('reviewed' in d){$('#condition').value='本轮复核';render();gotoList()}
- else if('recent' in d){$('#condition').value='本轮新增本科实习';render();gotoList()}
  else if(d.scope){scope=scope===d.scope?'all':d.scope;render();gotoList()}
  else if(d.copy){copyMail(d.copy,b)}
  else if(d.nav){reset(d.nav);window.scrollTo(0,0)}
