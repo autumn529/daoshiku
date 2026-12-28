@@ -81,7 +81,7 @@ function contactBlock(x){
  const email=x.contact?'<p class="note">学术邮箱仅供咨询，申请时请按招募说明投递。</p>'+x.contact.split(';').map(mailLine).join(''):'<p>待确认</p>'
  return warn+'<div class="contactBox"><div class="webLinks">'+links+'</div><h3>公开学术邮箱</h3>'+email+'</div><h3>研究方向</h3>'+tags(x)
 }
-const shortLabels={A:'本科实习招募',B:'本科科研 · 实习待确认',C:'有实习 · 本科待核',G:'团队待确认',D:'待确认',E:'项目暂停'}
+const shortLabels={A:'本科实习招募',B:'本科科研',C:'有实习 · 本科待核',G:'团队待确认',D:'待确认',E:'项目暂停'}
 const shortState=x=>'<span title="'+E(x.recruit)+'" class="state state'+x.code+'">'+shortLabels[x.code]+'</span>'
 function item(x){
  const more=layout==='cards'
